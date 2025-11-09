@@ -1,0 +1,40 @@
+# =====================================
+# Air configuration for semantic-search
+# =====================================
+
+# Thư mục gốc của project
+root = "."
+
+# Thư mục tạm để build và chạy binary
+tmp_dir = "tmp"
+
+[build]
+  # Lệnh build file chính
+  cmd = "go build -o ./tmp/main ./cmd/api"
+
+  # Binary sau khi build
+  bin = "tmp/main"
+
+  # Theo dõi thay đổi của các file có phần mở rộng này
+  include_ext = ["go", "yaml", "env", "tpl", "tmpl", "html"]
+
+  # Bỏ qua các thư mục này để tránh rebuild thừa
+  exclude_dir = ["tmp", "vendor", "node_modules"]
+
+  # Độ trễ (ms) trước khi rebuild sau khi phát hiện thay đổi
+  delay = 1000
+
+[log]
+  time = true
+  color = true
+
+[watch]
+  # Theo dõi toàn bộ project (trừ các thư mục exclude)
+  include_dir = ["."]
+  exclude_dir = ["tmp", "vendor", "node_modules"]
+
+[env]
+  # Các biến môi trường dùng khi dev
+  APP_ENV = "dev"
+  GIN_MODE = "debug"
+  OPENAI_API_KEY = "sk-your-key-here"
